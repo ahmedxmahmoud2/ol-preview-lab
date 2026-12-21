@@ -1,0 +1,23 @@
+# LAB base copy (simplified build; the fork PR replaces this file anyway, since pull_request
+# workflows come from the PR commit). Name, trigger and artifact names match openlayers.
+name: Build Preview
+on:
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p build/site && echo ok > build/site/index.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: build/site
+      - run: mkdir -p build/pr && echo ${{github.event.number}} > build/pr/number
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pr
+          path: build/pr
